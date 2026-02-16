@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>剪刀 · 石頭 · 布</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 1. User info + LINE 頭像 -->
+    <header class="user-bar">
+      <div class="user-info">
+        <img id="userAvatar" class="avatar" src="" alt="頭像">
+        <span id="userName">未登入</span>
+      </div>
+      <div class="line-login">
+        <button type="button" id="btnLineLogin" class="btn btn-line">LINE 登入</button>
+      </div>
+    </header>
+
+    <!-- 2. Host / Join -->
+    <section class="actions">
+      <button type="button" id="btnHost" class="btn btn-host">開局 Host</button>
+      <button type="button" id="btnJoin" class="btn btn-join">加入 Join</button>
+    </section>
+
+    <!-- Join prompt (when games available) -->
+    <section id="joinPrompt" class="join-prompt hidden">
+      <h3>可加入的對局</h3>
+      <ul id="gameList"></ul>
+    </section>
+
+    <!-- 3. Main game area -->
+    <main class="game-area">
+      <div id="gameStatus" class="game-status">尚未加入或開局</div>
+      <div id="countdownJoin" class="countdown big hidden">15</div>
+      <div id="countdownChoose" class="countdown big hidden">5</div>
+
+      <div class="cards" id="cardArea">
+        <button type="button" class="card" data-choice="scissors" aria-label="剪刀">
+          <span class="card-emoji">✂️</span>
+          <span class="card-label">剪刀</span>
+        </button>
+        <button type="button" class="card" data-choice="rock" aria-label="石頭">
+          <span class="card-emoji">🪨</span>
+          <span class="card-label">石頭</span>
+        </button>
+        <button type="button" class="card" data-choice="paper" aria-label="布">
+          <span class="card-emoji">📄</span>
+          <span class="card-label">布</span>
+        </button>
+      </div>
+
+      <div id="gameResult" class="game-result hidden"></div>
+    </main>
+
+    <!-- 4. Other users online -->
+    <section class="panel users-panel">
+      <h3>目前在線</h3>
+      <ul id="usersList" class="users-list"></ul>
+    </section>
+
+    <!-- 5. History (same host, last 1 hour) -->
+    <section class="panel history-panel">
+      <h3>本局主一小時內紀錄</h3>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+  </div>
+
+  <!-- Mock LINE login modal (prototype) -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>模擬 LINE 登入（原型）</h3>
+      <label>顯示名稱 <input type="text" id="inputDisplayName" placeholder="您的名字" value="玩家一"></label>
+      <p class="hint">頭像：使用預設圖示（正式版會從 LINE 取得）</p>
+      <button type="button" id="btnConfirmLogin" class="btn btn-primary">確認登入</button>
+    </div>
+  </div>
+
+  <!-- Join game selection modal -->
+  <div id="joinModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>選擇要加入的對局</h3>
+      <ul id="joinModalList"></ul>
+      <button type="button" id="btnCloseJoinModal" class="btn btn-secondary">取消</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
